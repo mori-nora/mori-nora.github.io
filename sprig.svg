@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#4D4C3C">
+<path d="M6 60Q31 40 48 14M18 49L18 28M29 37L48 32M36 28L33 12M14 52L38 48" fill="none" stroke="#4D4C3C" stroke-width="1.45"/>
+<path id="leaf" d="M18 41Q7 31 13 14Q22 25 18 41M32 34Q43 23 61 29Q47 38 32 34M34 26Q25 19 32 2Q39 13 34 26M18 51Q32 39 51 48Q36 55 18 51M42 23Q44 8 60 4Q56 17 42 23"/>
+<path d="M17 38L14 21M35 33L55 30M34 23L32 9M23 49L44 48M45 20L56 8" fill="none" stroke="#F3F0E7" stroke-width=".75"/>
+<circle cx="26" cy="29" r="3.4"/><circle cx="42" cy="40" r="3.4"/>
+</svg>
