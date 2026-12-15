@@ -1,0 +1,14 @@
+---
+const {motif} = Astro.props as {motif:'feather'|'laurel'};
+---
+<svg aria-hidden="true" width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35">
+  {motif==='feather' ? <>
+    <path d="M4 45C14 33 19 21 37 9" stroke-width="1.65"/>
+    <path d="M12 34Q10 30 14 22L14 26Q16 17 22 13L20 18Q26 8 44 3Q40 7 37 15L31 18L36 17Q33 23 25 26L29 26Q24 31 15 33"/>
+    <path stroke-width=".95" d="M12 34Q10 33 9 31M12 35Q16 37 20 34M16 30L17 25M20 25L22 20M24 21L27 15M29 16L32 12M17 29L24 26M21 24L30 20M26 19L34 15M31 14L37 11"/>
+  </> : <>
+    <path d="M5 45Q20 35 31 15" stroke-width="1.6"/>
+    <path d="M30 17Q31 8 44 3Q40 14 30 17ZM24 26Q18 19 26 7Q29 18 24 26ZM24 26Q32 18 45 21Q35 29 24 26ZM14 37Q7 31 12 17Q18 26 14 37ZM14 37Q23 30 36 35Q25 41 14 37Z"/>
+    <path stroke-width=".9" d="M30 17L39 8M24 26L25 14M24 26L38 22M14 37L13 25M14 37L29 35"/>
+  </>}
+</svg>

@@ -1,0 +1,39 @@
+#editor .md-field{margin:14px 0}
+.md-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#editor .md-head label{margin:0}
+#editor .md-head button{
+  display:inline-block;width:auto;height:auto;padding:6px 0 6px 10px;
+  font:13px/1.4 var(--sans);color:var(--muted);text-decoration:underline;
+  text-decoration-color:var(--rule);text-underline-offset:3px
+}
+#editor .md-head button:is(:hover,[aria-expanded=true]){color:var(--interactive);text-decoration-color:currentColor}
+.md-preview{
+  margin-top:5px;padding:9px 12px;border:1px solid var(--rule);border-radius:2px;
+  min-height:5.5em;max-height:42vh;overflow:auto;background:var(--input);
+  font:18px/1.55 var(--text);color:var(--ink)
+}
+#md-body-preview{min-height:7.3em}
+.markdown,.reading .markdown{
+  white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%;text-align:left
+}
+.markdown>:first-child{margin-top:0}
+.markdown>:last-child{margin-bottom:0}
+.markdown :is(h1,h2,h3,h4,h5,h6){font:600 1.15em/1.25 var(--title);margin:1em 0 .4em;color:var(--heading)}
+.markdown h1{font-size:1.5em}
+.markdown h2{font-size:1.3em}
+.markdown p+p{margin-top:.9em}
+.markdown :is(ul,ol){padding-left:1.4em;margin:.55em 0}
+.markdown :is(ul,ol) :is(ul,ol){margin:0}
+.markdown a{color:var(--interactive);text-decoration:underline;text-underline-offset:3px}
+.markdown img{max-width:100%;height:auto}
+.markdown blockquote,.reading .markdown blockquote{
+  border-left:1px solid var(--brass);padding:0 0 0 1em;background:none;
+  font:inherit;font-style:italic;margin:.75em 0
+}
+.markdown :is(code,pre){font: .86em/1.6 ui-monospace,monospace}
+.markdown pre{padding:.8em;overflow:auto;background:var(--paper);border:1px solid var(--rule)}
+.markdown pre code{font:inherit}
+.markdown table{display:block;overflow-x:auto;border-collapse:collapse}
+.markdown :is(th,td){border:1px solid var(--rule);padding:.2em .55em}
+.markdown hr{border:0;border-top:1px solid var(--rule)}
+.markdown .footnotes{font-size:.88em}

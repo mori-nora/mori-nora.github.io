@@ -1,0 +1,39 @@
+---
+import {getCollection} from 'astro:content';
+import Ornament from '../components/Ornament.astro';
+import Page from '../components/Page.astro';
+import Entry from '../components/Entry.astro';
+import Icon from '../components/Icon.astro';
+import {archive} from '../archive';
+const reflections=(await getCollection('notes',({data})=>data.section==='marginalia')).sort((a,b)=>Date.parse(b.data.createdAt)-Date.parse(a.data.createdAt)).slice(0,3);
+const entries = (await archive()).slice(0,3);
+---
+<Page>
+  <section class="front">
+    <div>
+      <div class="label eyebrow">A personal commonplace book</div>
+      <h1>There is both <em>loss</em> and <em>creation</em> in that encounter.</h1>
+      <p>A collection of fragments gathered through reading, reflection, and encounters with the world.</p>
+    </div>
+    <img class="plate" src="/arcadia.webp" alt="" width="1860" height="846" fetchpriority="high"/>
+  </section>
+  <div class="divide"><button class="new-entry asteroid" aria-haspopup="dialog" aria-label="New entry" title="New entry">
+      <svg aria-hidden="true" width="17" height="24" viewBox="0 0 17 28" fill="none" stroke="currentColor" stroke-width="1.65">
+        <circle cx="8.5" cy="20" r="6.6"/>
+        <path d="M8.5 1v12.4M3 3.65l11 6.3M14 3.65l-11 6.3"/>
+      </svg>
+    </button></div>
+  <div class="recent">
+    <section data-recent="commonplace">
+      <h2><a class="feather" href="/commonplace/"><Ornament motif="feather"/>Recent Excerpts</a></h2>
+      {entries.map(entry=><Entry {entry} home/>)}
+      <a class="more label" href="/commonplace/">View commonplace <Icon name="arrow"/></a>
+    </section>
+    <section data-recent="marginalia">
+      <h2><a class="laurel" href="/marginalia/"><Ornament motif="laurel"/>Recent Reflections</a></h2>
+       {reflections.map(({data})=><article class="entry"><a href="/marginalia/">{data.title}</a></article>)}
+      <div class="still" hidden={!!reflections.length}><span class="sprig"></span><p>No reflections yet.</p></div>
+      <a class="more label" href="/marginalia/">View marginalia <Icon name="arrow"/></a>
+    </section>
+  </div>
+</Page>

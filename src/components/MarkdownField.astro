@@ -1,0 +1,12 @@
+---
+const {name,label,rows=2}=Astro.props;
+const id='md-'+name;
+---
+<div class="md-field">
+  <div class="md-head">
+    <label for={id}><span id={name==='body'?'body-label':undefined}>{label}</span></label>
+    <button type="button" aria-expanded="false" aria-controls={id+'-preview'}>Preview</button>
+  </div>
+  <textarea {name} {id} {rows} required={name==='body'}></textarea>
+  <div class="markdown md-preview" id={id+'-preview'} role="region" aria-label="Markdown preview" tabindex="0" hidden></div>
+</div>

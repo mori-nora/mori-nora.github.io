@@ -1,0 +1,30 @@
+---
+import {markdown} from '../markdown';
+import {getCollection} from 'astro:content';
+import Page from '../components/Page.astro';
+import {sections} from '../garden';
+export function getStaticPaths(){
+  return Object.entries(sections).map(([section,description])=>({params:{section},props:{description}}));
+}
+const name=Astro.params.section!;
+const entries=await getCollection('notes',({data})=>data.section===name);
+const notes=entries.sort((a,b)=>Date.parse(b.data.createdAt)-Date.parse(a.data.createdAt));
+const title=name[0].toUpperCase()+name.slice(1);
+---
+<Page {title}>
+  <section class="blank">
+    <span class="sprig"></span><h1>{title}</h1>
+    <p>{Astro.props.description}</p>
+    <div class="divide"><span class="star" aria-hidden="true">✦</span></div>
+    <button class="new-entry" data-default={name} aria-haspopup="dialog">New entry</button>
+    <div data-section={name}>
+      {notes.map(({data,body})=><article class="entry">
+        <div class="label">{data.createdAt.slice(0,19).replace('T',' ')}</div>
+        <h2>{data.title}</h2>{data.author&&<p>{data.author}</p>}
+        <div class="markdown" set:html={markdown(body||'')}/>{data.url&&<a href={data.url}>{data.url}</a>}
+        <div class="tags">{data.tags.join(' · ')}</div>
+      </article>)}
+    </div>
+    <i hidden={notes.length>0}>No entries yet.</i>
+  </section>
+</Page>

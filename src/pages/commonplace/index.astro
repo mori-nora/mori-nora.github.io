@@ -1,0 +1,114 @@
+---
+import Page from '../../components/Page.astro';
+import Entry from '../../components/Entry.astro';
+import Icon from '../../components/Icon.astro';
+import {categories} from '../../garden';
+import {archive} from '../../archive';
+const entries=await archive();
+---
+<Page title="Commonplace">
+  <div class="excerpt-head">
+  <div class="heading">
+    <div class="label">Excerpts archive</div>
+    <h1>Commonplace</h1>
+  </div>
+    <button class="new-entry" data-default="commonplace" aria-haspopup="dialog">New excerpt</button>
+  </div>
+  <div class="archive">
+    <aside>
+      <div class="query"><Icon name="search"/><input id="query" type="search" aria-label="Search excerpts" placeholder="Search excerpts…"/></div>
+      <h2 class="label">Categories</h2>
+      <div class="filters">
+        {['',...categories].map(c=><button data-value={c} aria-pressed={c===''}>{c||'All categories'}<small>{entries.filter(e=>!c||e.data.category===c).length}</small></button>)}
+      </div>
+      <select id="category" aria-label="Category"><option value="">All categories</option>{categories.map(c=><option>{c}</option>)}</select>
+    </aside>
+    <section>
+      <div class="sort">
+        <span id="count" class="label" aria-live="polite"></span>
+        <label class="chronology">
+          <svg aria-hidden="true" width="16" height="19" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+            <path d="M5 1v12M1 5h8M5 13c2-6 12-6 9 1-1 2-4 4-3 6 1 1 3 1 4-1"/>
+          </svg>
+          <select id="order" aria-label="Sort excerpts">
+          <option value="recent">Newest first</option><option value="old">Oldest first</option><option value="author">Author A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div id="entries">{entries.map(entry=><Entry {entry}/>)}</div>
+      <div hidden id="empty">
+        <p>No excerpts match this selection.</p>
+        <button class="label">Clear search and filters</button>
+      </div>
+    </section>
+  </div>
+  <details id="deleted" hidden>
+    <summary>Recently deleted</summary>
+    <div></div>
+  </details>
+</Page>
+<script>
+  const list=document.querySelector('#entries')!;
+  let rows:HTMLElement[]=[];
+  const query=document.querySelector<HTMLInputElement>('#query')!;
+  const category=document.querySelector<HTMLSelectElement>('#category')!;
+  const order=document.querySelector<HTMLSelectElement>('#order')!;
+  const buttons=document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const empty=document.querySelector<HTMLElement>('#empty')!;
+  const params=new URLSearchParams(location.search);
+  query.value=params.get('q')||'';
+  category.value=params.get('category')||'';
+  order.value=params.get('sort')||'recent';
+  if(!category.value) category.value='';
+  if(!order.value) order.value='recent';
+  if(params.has('q')){
+    query.parentElement!.classList.add('opening');
+    query.parentElement!.addEventListener('animationend',()=>query.parentElement!.classList.remove('opening'),{once:true});
+    if(!query.value) query.focus();
+  }
+  function update(){
+    const q=query.value.trim().toLowerCase();
+    let count=0;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===category.value)));
+    for(const row of rows){
+      row.hidden=!!(category.value && row.dataset.category!==category.value)||!row.dataset.search!.includes(q);
+      if(!row.hidden) count++;
+    }
+    document.querySelector('#count')!.textContent=count+(count===1?' excerpt':' excerpts');
+    empty.hidden=count>0;
+    const url=new URL(location.href);
+    url.search='';
+    if(q) url.searchParams.set('q',query.value);
+    if(category.value) url.searchParams.set('category',category.value);
+    if(order.value!=='recent') url.searchParams.set('sort',order.value);
+    if(url.href!==location.href) history.replaceState(null,'',url);
+  }
+  function sort(){
+    const sorted=rows.slice();
+    if(order.value==='author') sorted.sort((a,b)=>a.dataset.author!.localeCompare(b.dataset.author!));
+    else {
+      const direction=order.value==='old'?1:-1;
+      sorted.sort((a,b)=>{
+        const x=a.dataset.date, y=b.dataset.date;
+        if(!x||!y) return Number(!!y)-Number(!!x);
+        return direction*(Date.parse(x)-Date.parse(y));
+      });
+    }
+    list.append(...sorted);
+    update();
+  }
+  buttons.forEach(b=>b.onclick=()=>{category.value=b.dataset.value!;update()});
+  query.oninput=category.onchange=update;
+  order.onchange=sort;
+  empty.querySelector('button')!.onclick=()=>{query.value=category.value='';update();query.focus()};
+  function reloadRows(){
+    rows=Array.from(list.querySelectorAll<HTMLElement>('article'));
+    buttons.forEach(btn=>{
+      const category=btn.dataset.value;
+      btn.querySelector('small')!.textContent=String(rows.filter(row=>!category||row.dataset.category===category).length);
+    });
+    sort();
+  }
+  document.addEventListener('archivechange',reloadRows);
+  reloadRows();
+</script>

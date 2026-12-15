@@ -1,0 +1,31 @@
+---
+import {markdown} from '../../markdown';
+import Page from '../../components/Page.astro';
+import {archive,original} from '../../archive';
+export async function getStaticPaths(){
+  return (await archive()).map(entry=>({params:{id:entry.id},props:{entry}}));
+}
+const {entry}=Astro.props;
+
+const d=entry.data;
+---
+<Page title={d.work}>
+  <article class="reading">
+    <div class="excerpt-head">
+      <a class="label" href="/commonplace/">← Commonplace</a>
+      <button class="new-entry" data-default="commonplace" aria-haspopup="dialog">New excerpt</button>
+    </div>
+    <div data-original={original(entry)}>
+    <div class="heading">
+      <div class="label">{d.category}</div>
+      <h1>{d.work||d.author||'Excerpt'}</h1>
+      <p>{[d.author,d.reference].filter(Boolean).join(' · ')}</p>
+    </div>
+    <blockquote lang={d.language} class="markdown" set:html={markdown(entry.body||'')}/>
+    {d.translation && <section><h2>Translation</h2><div class="markdown" lang={d.translationLanguage} set:html={markdown(d.translation)}/></section>}
+    {d.annotation && <section class="note"><h2>Personal annotation</h2><div class="markdown" set:html={markdown(d.annotation)}/></section>}
+    <div class="tags">{d.tags.map(tag=><a href={'/commonplace/?q='+encodeURIComponent(tag)}>{tag}</a>)}</div>
+    {d.collected && <p class="label">Collected <time>{d.createdAt?.slice(0,19).replace('T',' ')||d.collected}</time></p>}
+    </div>
+  </article>
+</Page>
