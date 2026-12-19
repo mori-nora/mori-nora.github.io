@@ -9,7 +9,7 @@ const {entry}=Astro.props;
 
 const d=entry.data;
 ---
-<Page title={d.work}>
+<Page title={d.title||d.work}>
   <article class="reading">
     <div class="excerpt-head">
       <a class="label" href="/commonplace/">← Commonplace</a>
@@ -18,14 +18,17 @@ const d=entry.data;
     <div data-original={original(entry)}>
     <div class="heading">
       <div class="label">{d.category}</div>
-      <h1>{d.work||d.author||'Excerpt'}</h1>
-      <p>{[d.author,d.reference].filter(Boolean).join(' · ')}</p>
+      <h1>{d.title||d.work||d.author||'Excerpt'}</h1>
+      <p>{[d.author,d.title&&d.work,d.reference].filter(Boolean).join(' · ')}</p>
     </div>
+    {d.speaker && <p class="label" style="margin-bottom:12px">{d.speaker}</p>}
     <blockquote lang={d.language} class="markdown" set:html={markdown(entry.body||'')}/>
+    {d.context && <section class="note"><h2>{d.context.speaker} <em>· Paraphrase</em></h2><p>{d.context.text}</p></section>}
     {d.translation && <section><h2>Translation</h2><div class="markdown" lang={d.translationLanguage} set:html={markdown(d.translation)}/></section>}
     {d.annotation && <section class="note"><h2>Personal annotation</h2><div class="markdown" set:html={markdown(d.annotation)}/></section>}
     <div class="tags">{d.tags.map(tag=><a href={'/commonplace/?q='+encodeURIComponent(tag)}>{tag}</a>)}</div>
     {d.collected && <p class="label">Collected <time>{d.createdAt?.slice(0,19).replace('T',' ')||d.collected}</time></p>}
+    {d.links?.length && <div class="tags" aria-label="References" role="group">{d.links.map(link=><a href={link.href}>{link.label}</a>)}</div>}
     </div>
   </article>
 </Page>

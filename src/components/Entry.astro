@@ -5,11 +5,13 @@ import type {CollectionEntry} from 'astro:content';
 const {entry, home=false} = Astro.props as {entry: CollectionEntry<'excerpts'>,home?:boolean};
 const {data:d,id,body} = entry;
 const preview = summary(body||'');
+const lines = (body||'').trim().split(/(?:\\| {2,})\r?\n/);
 ---
-<article class="entry" data-original={original(entry)} data-date={d.createdAt||d.collected} data-author={d.author||''} data-category={d.category} data-search={home?undefined:[preview,d.author,d.work,d.reference,...d.tags].join(' ').toLowerCase()}>
+<article class="entry" data-original={original(entry)} data-date={d.createdAt||d.collected} data-author={d.author||''} data-category={d.category} data-search={home?undefined:[preview,d.title,d.speaker,d.context?.speaker,d.context?.text,d.author,d.work,d.reference,...d.tags].join(' ').toLowerCase()}>
   <a href={'/commonplace/'+id+'/'}>
     {!home && <div class="label">{d.category} {d.collected && <time>{d.createdAt?.slice(0,19).replace('T',' ')||d.collected}</time>}</div>}
-    <blockquote lang={d.language}>{preview}</blockquote>
+    {!home && d.title && <h2 style="margin-bottom:.45em">{d.title}</h2>}
+    <blockquote lang={d.language}>{lines.length>1?lines.map((line,i)=><>{!!i && <br/>}{summary(line)}</>):preview}</blockquote>
     {(d.author||d.work) && <div class="credit"><span>{d.author||d.work}</span>{d.author&&d.work&&<cite>{d.work}</cite>}</div>}
   </a>
   {!home && <div class="tags">{d.tags.map(tag=><a href={'/commonplace/?q='+encodeURIComponent(tag)}>{tag}</a>)}</div>}

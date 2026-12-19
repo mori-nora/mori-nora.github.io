@@ -8,21 +8,40 @@ export function getStaticPaths(){
 }
 const name=Astro.params.section!;
 const entries=await getCollection('notes',({data})=>data.section===name);
-const notes=entries.sort((a,b)=>Date.parse(b.data.createdAt)-Date.parse(a.data.createdAt));
+const notes=entries.sort(({data:a},{data:b})=>
+  (Date.parse(b.createdAt||b.collected||'')||0)-(Date.parse(a.createdAt||a.collected||'')||0)
+  || (a.position??Infinity)-(b.position??Infinity));
+const catalogue=name==='library'||name==='cabinet';
 const title=name[0].toUpperCase()+name.slice(1);
 ---
 <Page {title}>
-  <section class="blank">
+  {' '}{catalogue && <style is:inline>
+    .blank.catalogue{max-width:740px;margin:clamp(32px,6vh,80px) auto 80px}
+    .catalogue>p{max-width:470px;margin-inline:auto;color:var(--muted)}
+    .catalogue .divide{margin-block:24px}
+    .catalogue [data-section]{margin-top:32px;border-top:1px solid var(--rule);text-align:left}
+    .catalogue .entry{padding-block:32px;scroll-margin:24px}
+    .catalogue .entry .label{margin-bottom:10px}
+    .catalogue .byline{color:var(--muted);font-style:italic;margin-top:6px}
+    .catalogue .markdown{margin-top:14px}
+    .catalogue dl{display:grid;grid-template-columns:auto 1fr;gap:.4em 1.2em;align-items:baseline;padding:18px 0;border-block:1px solid var(--rule)}
+    .catalogue dt{font:500 13px var(--sans);color:var(--muted)}
+    .catalogue dd{margin:0}
+    .catalogue .entry:target h2{border-left:2px solid var(--brass);padding-left:.45em}
+  </style>}
+  <section class={catalogue?'blank catalogue':'blank'}>
     <span class="sprig"></span><h1>{title}</h1>
     <p>{Astro.props.description}</p>
     <div class="divide"><span class="star" aria-hidden="true">✦</span></div>
     <button class="new-entry" data-default={name} aria-haspopup="dialog">New entry</button>
     <div data-section={name}>
-      {notes.map(({data,body})=><article class="entry">
-        <div class="label">{data.createdAt.slice(0,19).replace('T',' ')}</div>
-        <h2>{data.title}</h2>{data.author&&<p>{data.author}</p>}
+      {notes.map(({id,data,body})=><article class="entry" id={catalogue?id:undefined}>
+        <div class="label">{data.status||data.createdAt?.slice(0,19).replace('T',' ')||data.collected}</div>
+        <h2>{data.title}</h2>{data.author&&<p class={catalogue?'byline':undefined}>{[data.author,data.year].filter(Boolean).join(' · ')}</p>}
+        {data.facts && <dl>{Object.entries(data.facts).map(([term,value])=><><dt>{term}</dt><dd>{value}</dd></>)}</dl>}
         <div class="markdown" set:html={markdown(body||'')}/>{data.url&&<a href={data.url}>{data.url}</a>}
-        <div class="tags">{data.tags.join(' · ')}</div>
+        {!!data.tags.length && <div class="tags">{data.tags.join(' · ')}</div>}
+        {data.links?.length && <div class="tags">{data.links.map(link=><a href={link.href}>{link.label}</a>)}</div>}
       </article>)}
     </div>
     <i hidden={notes.length>0}>No entries yet.</i>

@@ -5,7 +5,7 @@ import Page from '../components/Page.astro';
 import Entry from '../components/Entry.astro';
 import Icon from '../components/Icon.astro';
 import {archive} from '../archive';
-const reflections=(await getCollection('notes',({data})=>data.section==='marginalia')).sort((a,b)=>Date.parse(b.data.createdAt)-Date.parse(a.data.createdAt)).slice(0,3);
+const reflections=(await getCollection('notes',({data})=>data.section==='marginalia')).sort((a,b)=>(Date.parse(b.data.createdAt||b.data.collected||'')||0)-(Date.parse(a.data.createdAt||a.data.collected||'')||0)).slice(0,3);
 const entries = (await archive()).slice(0,3);
 ---
 <Page>

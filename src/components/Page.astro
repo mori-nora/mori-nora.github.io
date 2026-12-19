@@ -27,6 +27,7 @@ const current = Astro.url.pathname.split('/')[1] || 'home';
       if(localStorage.getItem('sylva-theme')==='dark') document.documentElement.dataset.theme='dark';
     } catch {}
   </script>
+  {current==='library' && <script is:inline>if(['/library/','/library/index.html'].includes(location.pathname)&&['#listening','#part-1','#part-2','#part-3','#part-4','#matching','#maps','#multiple-answers'].includes(location.hash))location.replace('/waymarks/'+location.hash)</script>}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +45,7 @@ const current = Astro.url.pathname.split('/')[1] || 'home';
       </div>
     </div>
     <nav aria-label="Main" id="nav" class="label">
-      {['home','commonplace',...Object.keys(sections)].map(key =>
+      {['home','commonplace',...Object.keys(sections),'waymarks'].map(key =>
         <a aria-current={current===key?'page':undefined} href={key==='home'?'/':'/'+key+'/'}>{key}</a>)}
     </nav>
   </header>

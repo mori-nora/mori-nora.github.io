@@ -78,7 +78,7 @@ SYLVA_URL=http://127.0.0.1:4321/ python3 tests/motion.py
 The live site is https://mori-nora.github.io/. GitHub Pages publishes the root of main. This source branch contains the Astro project. Changes on source alone do not update the live site.
 
 1. Edit the source branch and run npm ci and npm run build. Preview locally and check mobile and desktop interactions.
-2. After review, copy the contents of dist/ to the root of a separate checkout of main. Include all assets under _astro and keep .nojekyll at the root. Preserve README.md and unrelated files. Remove outdated generated files only after checking them against the previous build.
+2. After review, copy the contents of dist/ to the root of a separate checkout of main. Include all assets under _astro and keep .nojekyll at the root. Preserve README.md and unrelated files. Waymarks is maintained directly on main. Keep waymarks/index.html and the assets it references, and check that /library/#listening still redirects to /waymarks/#listening. Remove outdated generated files only after checking them against the previous build.
 3. Commit and push the reviewed files to main. Do not merge the source branch into main. Check the Pages deployment and verify the homepage and /commonplace/ on the live site. The workflow template is an inactive example for an alternative deployment setup.
 
 ## Working with Codex
