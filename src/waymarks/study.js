@@ -3,11 +3,10 @@
   const vocabulary = document.querySelector('#vocabulary');
   const listening = document.querySelector('#listening');
   const picker = vocabulary.querySelector('#wm-day');
-  const phrases = vocabulary.querySelector('#wm-phrases');
-  const modes = vocabulary.querySelectorAll('[data-mode]');
   const tables = [...vocabulary.querySelectorAll('table')];
+  const inkTable = vocabulary.querySelector('table[data-day="2026-12-22"]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let active;
-  let mode = 'all';
 
   function syncSection() {
     const id = location.hash.slice(1);
@@ -15,6 +14,7 @@
     const audio = id === 'main' ? vocabulary.hidden : !!target && listening.contains(target);
     // When a saved hash opens a hidden section the native anchor scroll can run too early.
     const jump = audio && listening.hidden && target && target !== listening;
+    if (audio) finishInk();
     listening.hidden = !audio;
     vocabulary.hidden = audio;
     if (jump) target.scrollIntoView();
@@ -33,47 +33,115 @@
   window.addEventListener('hashchange', syncSection);
   window.addEventListener('popstate', syncSection);
 
+  // Preserve the final state in the DOM. The animation only changes the paint.
+  const wet = new Map();
+  function finishCell(text) {
+    const running = wet.get(text);
+    if (!running) return;
+    text.style.visibility = running.reveal ? 'visible' : 'hidden';
+    running.animation.cancel();
+    wet.delete(text);
+  }
+  function finishInk() {
+    for (const text of wet.keys()) finishCell(text);
+  }
+  reduced.addEventListener?.('change', finishInk);
+
+  function ink(text, reveal, delay = 0) {
+    if (reduced.matches || !text.animate) return;
+    const previous = wet.get(text);
+    const from = previous ? Number(getComputedStyle(text).opacity) : (reveal ? 0 : 1);
+    previous?.animation.cancel();
+    // WebKit can freeze a fade on a hidden inline element. Hide only after the ink clears.
+    text.style.visibility = 'visible';
+    const pigment = opacity => ({ opacity, filter: 'blur(' + (1 - opacity) * 2.8 + 'px)' });
+    const animation = text.animate([pigment(from), pigment(reveal ? 1 : 0)], {
+      duration: reveal ? 390 : 270, delay, fill: 'both',
+      easing: reveal ? 'cubic-bezier(.25,.1,.22,1)' : 'ease-in-out'
+    });
+    wet.set(text, { animation, reveal });
+    animation.onfinish = () => {
+      if (wet.get(text)?.animation === animation) finishCell(text);
+    };
+  }
+
   // Only the text becomes invisible. Its original line boxes still determine the row height.
   function flip(button, revealed) {
     const cell = button.parentElement;
     const field = ['English','collocation','Chinese'][cell.cellIndex];
-    cell.firstElementChild.style.visibility = revealed ? 'visible' : 'hidden';
+    cell.firstElementChild.style.visibility = revealed || wet.has(cell.firstElementChild) ? 'visible' : 'hidden';
     button.setAttribute('aria-expanded',String(revealed));
     button.setAttribute('aria-label',(revealed ? 'Hide ' : 'Reveal ') + field + ', row ' + cell.parentElement.rowIndex);
   }
-  function showColumns(onlyPhrases = false) {
-    const visible = [mode !== 'zh', phrases.checked, mode !== 'en'];
-    active.querySelectorAll('td').forEach(cell => {
-      if (onlyPhrases && cell.cellIndex !== 1) return;
+  function setDot(button, open) {
+    button.setAttribute('aria-pressed', String(open));
+    button.title = (open ? 'Hide ' : 'Show ') + button.textContent + ' column';
+  }
+
+  function setColumn(header, open, animate = false) {
+    const cells = [...active.querySelectorAll('td:nth-child(' + (header.cellIndex + 1) + ')')];
+    // Finish only this column so adjacent columns can unfold independently.
+    for (const cell of cells) finishCell(cell.firstElementChild);
+    let answers = [];
+    if (open && animate && !reduced.matches) {
+      const top = Math.max(0, header.getBoundingClientRect().bottom);
+      answers = cells.filter(cell => {
+        if (cell.firstElementChild.style.visibility !== 'hidden') return false;
+        const box = cell.getBoundingClientRect();
+        return box.bottom > top && box.top < innerHeight;
+      });
+    }
+    setDot(header.firstElementChild, open);
+    for (const cell of cells) {
       const old = cell.querySelector('button');
-      if (visible[cell.cellIndex]) {
+      // Outside 22 December only a covered column needs individual answer buttons.
+      if (open && active !== inkTable) {
         old?.remove();
         cell.firstElementChild.style.visibility = '';
       } else {
         const button = old || document.createElement('button');
         if (!old) cell.append(button);
-        flip(button, false);
+        flip(button, open);
       }
+    }
+    const step = Math.min(55, 380 / Math.max(1, answers.length - 1));
+    answers.forEach((cell, index) => ink(cell.firstElementChild, true, index * step));
+  }
+
+  // The full heading is a touch target. The indicator itself stays small.
+  for (const header of vocabulary.querySelectorAll('thead th')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = header.textContent;
+    button.setAttribute('aria-label', header.textContent + ' column');
+    header.replaceChildren(button);
+    button.addEventListener('click', () => {
+      setColumn(header, button.getAttribute('aria-pressed') !== 'true', true);
     });
   }
   vocabulary.addEventListener('click', event => {
     const button = event.target.closest('td button');
-    if (button) flip(button, button.getAttribute('aria-expanded') !== 'true');
+    if (!button) return;
+    const reveal = button.getAttribute('aria-expanded') !== 'true';
+    if (active === inkTable) ink(button.previousElementSibling, reveal);
+    flip(button, reveal);
+
+    // Individual overrides leave the column setting alone until all rows agree.
+    const index = button.parentElement.cellIndex;
+    const cells = active.querySelectorAll('td:nth-child(' + (index + 1) + ')');
+    const uniform = [...cells].every(cell => {
+      const control = cell.querySelector('button');
+      return control ? control.getAttribute('aria-expanded') === String(reveal) : reveal;
+    });
+    if (uniform) setDot(active.tHead.rows[0].cells[index].firstElementChild, reveal);
   });
-  function selectMode(value) {
-    mode = value;
-    for (const toggle of modes) toggle.setAttribute('aria-pressed', String(toggle.dataset.mode === mode));
-    phrases.checked = mode === 'all';
-    showColumns();
-  }
-  for (const toggle of modes) toggle.addEventListener('click', () => selectMode(toggle.dataset.mode));
-  phrases.onchange = () => showColumns(true);
   function showDay(day) {
+    finishInk();
     active = tables.find(table => table.dataset.day === day) || tables[0];
     picker.value = active.dataset.day;
     for (const table of tables) table.hidden = table !== active;
     document.querySelector('#wm-count').textContent = picker.selectedOptions[0].dataset.count;
-    showColumns();
+    for (const header of active.tHead.rows[0].cells) setColumn(header, true);
   }
   picker.addEventListener('change', () => {
     const url = new URL(location.href);
@@ -81,7 +149,6 @@
     history.replaceState(null, '', url);
     showDay(picker.value);
   });
-  phrases.checked = true;
   showDay(new URL(location.href).searchParams.get('date'));
   syncSection();
   document.documentElement.classList.add('wm-ready');

@@ -49,14 +49,6 @@ const panels = `<div class="wm-tabs" role="navigation" aria-label="Waymarks sect
     </label>
     <span aria-live="polite" id="wm-count"></span>
   </div>
-  <div class="wm-review">
-    <div role="group" aria-label="Study mode">
-      <button data-mode="all" aria-pressed="true">All</button>
-      <button data-mode="en" aria-pressed="false">English only</button>
-      <button data-mode="zh" aria-pressed="false">Chinese only</button>
-    </div>
-    <label><input type="checkbox" id="wm-phrases" checked>Collocations</label>
-  </div>
   ${lessons.map(table).join('\n')}
 </section>`;
 function insert(name, before, html) {
