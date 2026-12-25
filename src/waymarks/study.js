@@ -93,16 +93,13 @@
     }
     setDot(header.firstElementChild, open);
     for (const cell of cells) {
-      const old = cell.querySelector('button');
-      // Outside 22 December only a covered column needs individual answer buttons.
-      if (open && active !== inkTable) {
-        old?.remove();
-        cell.firstElementChild.style.visibility = '';
-      } else {
-        const button = old || document.createElement('button');
-        if (!old) cell.append(button);
-        flip(button, open);
+      let button = cell.querySelector('button');
+      if (!button) {
+        button = document.createElement('button');
+        button.type = 'button';
+        cell.append(button);
       }
+      flip(button, open);
     }
     const step = Math.min(55, 380 / Math.max(1, answers.length - 1));
     answers.forEach((cell, index) => ink(cell.firstElementChild, true, index * step));
@@ -123,16 +120,14 @@
     const button = event.target.closest('td button');
     if (!button) return;
     const reveal = button.getAttribute('aria-expanded') !== 'true';
-    if (active === inkTable) ink(button.previousElementSibling, reveal);
+    const text = button.previousElementSibling;
+    if (active === inkTable) ink(text, reveal);
+    else finishCell(text); // A tap takes precedence over a pending column reveal.
     flip(button, reveal);
 
     // Individual overrides leave the column setting alone until all rows agree.
     const index = button.parentElement.cellIndex;
-    const cells = active.querySelectorAll('td:nth-child(' + (index + 1) + ')');
-    const uniform = [...cells].every(cell => {
-      const control = cell.querySelector('button');
-      return control ? control.getAttribute('aria-expanded') === String(reveal) : reveal;
-    });
+    const uniform = !active.querySelector('td:nth-child(' + (index + 1) + ') button[aria-expanded="' + !reveal + '"]');
     if (uniform) setDot(active.tHead.rows[0].cells[index].firstElementChild, reveal);
   });
   function showDay(day) {
