@@ -53,56 +53,53 @@
 .wm-tabs a[aria-current]{color:var(--interactive);background:color-mix(in srgb,var(--ornament) 7%,transparent)}
 .wm-tabs a[aria-current]::after{content:'';position:absolute;inset:auto 0 -1px;border-bottom:2px solid var(--brass)}
 .wm-tabs a+a::before{content:'';position:absolute;left:0;top:30%;height:40%;border-left:1px solid var(--rule)}
-#vocabulary{margin-bottom:64px;--bar:56px}
-.wm-date,.wm-review,.wm-review [role=group],.wm-date label,.wm-review label{display:flex;align-items:center}
-.wm-date,.wm-review{justify-content:space-between}
-.wm-date{margin-top:17px}
+#vocabulary{margin-bottom:64px}
+.wm-date,.wm-date label{display:flex;align-items:center}
+.wm-date{justify-content:space-between;margin:17px 0 12px}
 .wm-date label{gap:9px;color:var(--label)}
 .wm-date svg{color:var(--ornament)}
 #wm-day{font:500 17px/1.3 var(--sans);padding:8px 21px 8px 0;min-height:44px;background:transparent;appearance:none;-webkit-appearance:none}
 #wm-day option{background:var(--paper);color:var(--ink)}
 .wm-date label::after{content:'';pointer-events:none;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:-3px 0 0 -22px}
 #wm-count{font:13px/1.4 var(--sans);color:var(--muted)}
-.wm-review{position:sticky;top:0;z-index:1;height:var(--bar);font:500 14px/1.3 var(--sans);color:var(--muted);background:var(--paper);gap:5px}
-.wm-review [role=group]{gap:clamp(15px,3vw,32px)}
-.wm-review button,.wm-review label{min-height:44px;touch-action:manipulation}
-.wm-review button{position:relative}
-.wm-review button[aria-pressed=true]{color:var(--interactive)}
-.wm-review button[aria-pressed=true]::after{content:'';position:absolute;left:0;right:0;bottom:4px;border-bottom:1.5px solid var(--brass)}
-.wm-review label{cursor:pointer;gap:7px;color:var(--label)}
-#wm-phrases{width:15px;height:15px;margin:0;accent-color:var(--label);cursor:pointer}
-:root[data-theme=dark] #wm-phrases{accent-color:var(--light-olive)}
 #vocabulary table{width:100%;table-layout:fixed;border-spacing:0;text-align:left}
 #vocabulary col:first-child{width:31%}
 #vocabulary col:nth-child(2){width:40%}
-#vocabulary :is(th,td){padding:12px 14px;vertical-align:middle}
-#vocabulary thead th{position:sticky;top:var(--bar);z-index:1;background:var(--surface);color:var(--muted);font:500 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;border-block:1px solid var(--rule)}
+#vocabulary tbody :is(th,td){padding:12px 14px;vertical-align:middle}
+#vocabulary thead th{padding:0;position:sticky;top:0;z-index:1;background:var(--surface);color:var(--muted);font:500 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;border-block:1px solid var(--rule)}
+#vocabulary thead button{
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+  width:100%;min-height:44px;padding:0 16px 0 14px;touch-action:manipulation;
+  font:inherit;letter-spacing:inherit;text-transform:inherit;outline-offset:-3px
+}
+#vocabulary thead button::after{
+  content:"";display:block;flex:none;width:9px;height:9px;border-radius:50%;
+  color:var(--light-olive,var(--olive));border:1px solid currentColor
+}
+#vocabulary thead button[aria-pressed=true]::after{background-color:currentColor}
 #vocabulary tbody th{padding-top:35px;border-bottom:1px solid var(--brass);color:var(--label)}
-#vocabulary td{position:relative;font:21px/1.33 var(--text);border-bottom:1px solid var(--rule);scroll-margin-top:calc(var(--bar) + 52px)}
+#vocabulary td{position:relative;font:21px/1.33 var(--text);border-bottom:1px solid var(--rule);scroll-margin-top:52px}
 #vocabulary td+td{border-left:1px solid color-mix(in srgb,var(--rule) 68%,transparent)}
 #vocabulary td:nth-child(2){font-size:19px;font-style:italic;color:var(--muted)}
 #vocabulary td:lang(zh){font:16px/1.65 "Songti SC","Noto Serif SC","Noto Serif CJK SC",STSong,serif}
-#vocabulary td button{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;outline-offset:-3px;scroll-margin-top:calc(var(--bar) + 56px)}
+#vocabulary td button{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;outline-offset:-3px;scroll-margin-top:56px}
 @media (hover:hover) and (pointer:fine){
-  #vocabulary td button:hover,.wm-tabs a:hover{background:color-mix(in srgb,var(--ornament) 9%,transparent)}
+  #vocabulary button:hover,.wm-tabs a:hover{background:color-mix(in srgb,var(--ornament) 9%,transparent)}
 }
-html:not(.wm-ready) :is(.wm-review,.wm-date){display:none}
-html:not(.wm-ready) #vocabulary{--bar:0px}
+html:not(.wm-ready) .wm-date{display:none}
+html:not(.wm-ready) #vocabulary thead th{padding:12px 6px}
 @media(max-width:620px){
   #main>h1{margin-top:22px!important;font-size:38px}
   .wm-tabs{margin-top:16px}
   .wm-tabs a{font-size:12px;letter-spacing:.045em;padding:13px 0}
-  .wm-date{margin-top:10px}
+  .wm-date{margin:10px 0 7px}
   #wm-day{font-size:16px}
   #wm-count{font-size:12px}
-  #vocabulary{--bar:48px}
-  .wm-review{font-size:clamp(11.5px,3.3vw,14px)}
-  .wm-review [role=group]{gap:clamp(10px,3.7vw,20px)}
-  .wm-review label{gap:5px}
-  #wm-phrases{width:14px;height:14px}
+  #vocabulary thead button{padding:0 12px 0 6px}
+  #vocabulary thead button::after{width:8px;height:8px}
   #vocabulary col:first-child{width:33%}
   #vocabulary col:nth-child(2){width:39%}
-  #vocabulary :is(th,td){padding:11px 6px}
+  #vocabulary tbody :is(th,td){padding:11px 6px}
   #vocabulary td.long-word:first-child{font-size:clamp(13px,3.8vw,19px)}
   #vocabulary thead th{font-size:10px;letter-spacing:.075em}
   #vocabulary td{font-size:clamp(16px,4.55vw,19px);line-height:1.25;hyphens:auto;-webkit-hyphens:auto}
@@ -112,9 +109,17 @@ html:not(.wm-ready) #vocabulary{--bar:0px}
 }
 @media(max-width:360px){
   #vocabulary thead th{letter-spacing:.03em;font-size:9px}
-  #vocabulary :is(th,td){padding-inline:4px}
-  .wm-review [role=group]{gap:8px}
+  #vocabulary tbody :is(th,td){padding-inline:4px}
+  #vocabulary thead button{padding:0 8px 0 4px}
   #vocabulary td.long-word:first-child{font-size:13px}
+}
+
+/* A decorative vector keeps Open independent of platform emoji fonts. */
+#listening td a{display:inline-flex;align-items:center;gap:.24em;white-space:nowrap}
+#listening td a::after{
+  --outward:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.2 11.8 11.6 2.4M4 2.4h7.6V10' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  content:"";display:inline-block;width:12px;height:12px;background-color:var(--brass);
+  -webkit-mask:var(--outward) center/contain no-repeat;mask:var(--outward) center/contain no-repeat
 }
 </style><!-- end-study-style --></head> <body> <a class="skip" href="#main">Skip to content</a> <header> <div class="mast wrap"> <a href="/" class="owner"><img src="/sprig.svg" width="43" height="43" alt="">mori-nora</a> <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"></path></svg></button> <a href="/" class="brand">SYLVA<span class="label">Fragments of a Life</span></a> <div class="tools"> <button id="theme" aria-label="Dark theme" title="Toggle light and dark" aria-pressed="false"><span></span></button> <form role="search" aria-label="Site" action="/commonplace/"> <button aria-label="Search archive"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"></path></svg></button> <input type="search" aria-label="Search the archive" name="q" placeholder="Search the archive…"> </form> </div> </div> <nav aria-label="Main" id="nav" class="label"> <a href="/">home</a><a href="/commonplace/">commonplace</a><a href="/marginalia/">marginalia</a><a href="/library/">library</a><a href="/cabinet/">cabinet</a><a aria-current="page" href="/waymarks/">waymarks</a> </nav> </header> <div class="folio"><main id="main" class="wrap"> <h1 style="text-align:center;margin:36px 0 0">Waymarks</h1><!-- sylva-study --><div class="wm-tabs" role="navigation" aria-label="Waymarks sections">
   <a href="#vocabulary">Vocabulary</a><a href="#listening">IELTS Listening</a>
@@ -126,14 +131,6 @@ html:not(.wm-ready) #vocabulary{--bar:0px}
       <select id="wm-day" aria-label="Lesson date"><option value="2026-12-25" data-count="30 words">25 Dec 2026</option><option value="2026-12-24" data-count="30 words">24 Dec 2026</option><option value="2026-12-23" data-count="30 words">23 Dec 2026</option><option value="2026-12-22" data-count="30 words · 12 bonus">22 Dec 2026</option></select>
     </label>
     <span aria-live="polite" id="wm-count"></span>
-  </div>
-  <div class="wm-review">
-    <div role="group" aria-label="Study mode">
-      <button data-mode="all" aria-pressed="true">All</button>
-      <button data-mode="en" aria-pressed="false">English only</button>
-      <button data-mode="zh" aria-pressed="false">Chinese only</button>
-    </div>
-    <label><input type="checkbox" id="wm-phrases" checked>Collocations</label>
   </div>
   <table data-day="2026-12-25" aria-label="Vocabulary for 25 Dec 2026">
     <colgroup><col><col><col></colgroup>
@@ -499,11 +496,10 @@ html:not(.wm-ready) #vocabulary{--bar:0px}
   const vocabulary = document.querySelector('#vocabulary');
   const listening = document.querySelector('#listening');
   const picker = vocabulary.querySelector('#wm-day');
-  const phrases = vocabulary.querySelector('#wm-phrases');
-  const modes = vocabulary.querySelectorAll('[data-mode]');
   const tables = [...vocabulary.querySelectorAll('table')];
+  const inkTable = vocabulary.querySelector('table[data-day="2026-12-22"]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let active;
-  let mode = 'all';
 
   function syncSection() {
     const id = location.hash.slice(1);
@@ -511,6 +507,7 @@ html:not(.wm-ready) #vocabulary{--bar:0px}
     const audio = id === 'main' ? vocabulary.hidden : !!target && listening.contains(target);
     // When a saved hash opens a hidden section the native anchor scroll can run too early.
     const jump = audio && listening.hidden && target && target !== listening;
+    if (audio) finishInk();
     listening.hidden = !audio;
     vocabulary.hidden = audio;
     if (jump) target.scrollIntoView();
@@ -529,47 +526,115 @@ html:not(.wm-ready) #vocabulary{--bar:0px}
   window.addEventListener('hashchange', syncSection);
   window.addEventListener('popstate', syncSection);
 
+  // Preserve the final state in the DOM. The animation only changes the paint.
+  const wet = new Map();
+  function finishCell(text) {
+    const running = wet.get(text);
+    if (!running) return;
+    text.style.visibility = running.reveal ? 'visible' : 'hidden';
+    running.animation.cancel();
+    wet.delete(text);
+  }
+  function finishInk() {
+    for (const text of wet.keys()) finishCell(text);
+  }
+  reduced.addEventListener?.('change', finishInk);
+
+  function ink(text, reveal, delay = 0) {
+    if (reduced.matches || !text.animate) return;
+    const previous = wet.get(text);
+    const from = previous ? Number(getComputedStyle(text).opacity) : (reveal ? 0 : 1);
+    previous?.animation.cancel();
+    // WebKit can freeze a fade on a hidden inline element. Hide only after the ink clears.
+    text.style.visibility = 'visible';
+    const pigment = opacity => ({ opacity, filter: 'blur(' + (1 - opacity) * 2.8 + 'px)' });
+    const animation = text.animate([pigment(from), pigment(reveal ? 1 : 0)], {
+      duration: reveal ? 390 : 270, delay, fill: 'both',
+      easing: reveal ? 'cubic-bezier(.25,.1,.22,1)' : 'ease-in-out'
+    });
+    wet.set(text, { animation, reveal });
+    animation.onfinish = () => {
+      if (wet.get(text)?.animation === animation) finishCell(text);
+    };
+  }
+
   // Only the text becomes invisible. Its original line boxes still determine the row height.
   function flip(button, revealed) {
     const cell = button.parentElement;
     const field = ['English','collocation','Chinese'][cell.cellIndex];
-    cell.firstElementChild.style.visibility = revealed ? 'visible' : 'hidden';
+    cell.firstElementChild.style.visibility = revealed || wet.has(cell.firstElementChild) ? 'visible' : 'hidden';
     button.setAttribute('aria-expanded',String(revealed));
     button.setAttribute('aria-label',(revealed ? 'Hide ' : 'Reveal ') + field + ', row ' + cell.parentElement.rowIndex);
   }
-  function showColumns(onlyPhrases = false) {
-    const visible = [mode !== 'zh', phrases.checked, mode !== 'en'];
-    active.querySelectorAll('td').forEach(cell => {
-      if (onlyPhrases && cell.cellIndex !== 1) return;
+  function setDot(button, open) {
+    button.setAttribute('aria-pressed', String(open));
+    button.title = (open ? 'Hide ' : 'Show ') + button.textContent + ' column';
+  }
+
+  function setColumn(header, open, animate = false) {
+    const cells = [...active.querySelectorAll('td:nth-child(' + (header.cellIndex + 1) + ')')];
+    // Finish only this column so adjacent columns can unfold independently.
+    for (const cell of cells) finishCell(cell.firstElementChild);
+    let answers = [];
+    if (open && animate && !reduced.matches) {
+      const top = Math.max(0, header.getBoundingClientRect().bottom);
+      answers = cells.filter(cell => {
+        if (cell.firstElementChild.style.visibility !== 'hidden') return false;
+        const box = cell.getBoundingClientRect();
+        return box.bottom > top && box.top < innerHeight;
+      });
+    }
+    setDot(header.firstElementChild, open);
+    for (const cell of cells) {
       const old = cell.querySelector('button');
-      if (visible[cell.cellIndex]) {
+      // Outside 22 December only a covered column needs individual answer buttons.
+      if (open && active !== inkTable) {
         old?.remove();
         cell.firstElementChild.style.visibility = '';
       } else {
         const button = old || document.createElement('button');
         if (!old) cell.append(button);
-        flip(button, false);
+        flip(button, open);
       }
+    }
+    const step = Math.min(55, 380 / Math.max(1, answers.length - 1));
+    answers.forEach((cell, index) => ink(cell.firstElementChild, true, index * step));
+  }
+
+  // The full heading is a touch target. The indicator itself stays small.
+  for (const header of vocabulary.querySelectorAll('thead th')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = header.textContent;
+    button.setAttribute('aria-label', header.textContent + ' column');
+    header.replaceChildren(button);
+    button.addEventListener('click', () => {
+      setColumn(header, button.getAttribute('aria-pressed') !== 'true', true);
     });
   }
   vocabulary.addEventListener('click', event => {
     const button = event.target.closest('td button');
-    if (button) flip(button, button.getAttribute('aria-expanded') !== 'true');
+    if (!button) return;
+    const reveal = button.getAttribute('aria-expanded') !== 'true';
+    if (active === inkTable) ink(button.previousElementSibling, reveal);
+    flip(button, reveal);
+
+    // Individual overrides leave the column setting alone until all rows agree.
+    const index = button.parentElement.cellIndex;
+    const cells = active.querySelectorAll('td:nth-child(' + (index + 1) + ')');
+    const uniform = [...cells].every(cell => {
+      const control = cell.querySelector('button');
+      return control ? control.getAttribute('aria-expanded') === String(reveal) : reveal;
+    });
+    if (uniform) setDot(active.tHead.rows[0].cells[index].firstElementChild, reveal);
   });
-  function selectMode(value) {
-    mode = value;
-    for (const toggle of modes) toggle.setAttribute('aria-pressed', String(toggle.dataset.mode === mode));
-    phrases.checked = mode === 'all';
-    showColumns();
-  }
-  for (const toggle of modes) toggle.addEventListener('click', () => selectMode(toggle.dataset.mode));
-  phrases.onchange = () => showColumns(true);
   function showDay(day) {
+    finishInk();
     active = tables.find(table => table.dataset.day === day) || tables[0];
     picker.value = active.dataset.day;
     for (const table of tables) table.hidden = table !== active;
     document.querySelector('#wm-count').textContent = picker.selectedOptions[0].dataset.count;
-    showColumns();
+    for (const header of active.tHead.rows[0].cells) setColumn(header, true);
   }
   picker.addEventListener('change', () => {
     const url = new URL(location.href);
@@ -577,7 +642,6 @@ html:not(.wm-ready) #vocabulary{--bar:0px}
     history.replaceState(null, '', url);
     showDay(picker.value);
   });
-  phrases.checked = true;
   showDay(new URL(location.href).searchParams.get('date'));
   syncSection();
   document.documentElement.classList.add('wm-ready');
