@@ -1,0 +1,69 @@
+.wm-tabs,#vocabulary{max-width:900px;margin-inline:auto}
+.wm-tabs{display:grid;grid-template-columns:1fr 1fr;margin-top:24px;border-block:1px solid var(--rule)}
+.wm-tabs a{text-align:center;font:500 13px/1.3 var(--sans);letter-spacing:.08em;color:var(--muted);padding:15px 2px;position:relative}
+.wm-tabs a[aria-current]{color:var(--interactive);background:color-mix(in srgb,var(--ornament) 7%,transparent)}
+.wm-tabs a[aria-current]::after{content:'';position:absolute;inset:auto 0 -1px;border-bottom:2px solid var(--brass)}
+.wm-tabs a+a::before{content:'';position:absolute;left:0;top:30%;height:40%;border-left:1px solid var(--rule)}
+#vocabulary{margin-bottom:64px;--bar:56px}
+.wm-date,.wm-review,.wm-review [role=group],.wm-date label,.wm-review label{display:flex;align-items:center}
+.wm-date,.wm-review{justify-content:space-between}
+.wm-date{margin-top:17px}
+.wm-date label{gap:9px;color:var(--label)}
+.wm-date svg{color:var(--ornament)}
+#wm-day{font:500 17px/1.3 var(--sans);padding:8px 21px 8px 0;min-height:44px;background:transparent;appearance:none;-webkit-appearance:none}
+#wm-day option{background:var(--paper);color:var(--ink)}
+.wm-date label::after{content:'';pointer-events:none;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:-3px 0 0 -22px}
+#wm-count{font:13px/1.4 var(--sans);color:var(--muted)}
+.wm-review{position:sticky;top:0;z-index:1;height:var(--bar);font:500 14px/1.3 var(--sans);color:var(--muted);background:var(--paper);gap:5px}
+.wm-review [role=group]{gap:clamp(15px,3vw,32px)}
+.wm-review button,.wm-review label{min-height:44px;touch-action:manipulation}
+.wm-review button{position:relative}
+.wm-review button[aria-pressed=true]{color:var(--interactive)}
+.wm-review button[aria-pressed=true]::after{content:'';position:absolute;left:0;right:0;bottom:4px;border-bottom:1.5px solid var(--brass)}
+.wm-review label{cursor:pointer;gap:7px;color:var(--label)}
+#wm-phrases{width:15px;height:15px;margin:0;accent-color:var(--label);cursor:pointer}
+:root[data-theme=dark] #wm-phrases{accent-color:var(--light-olive)}
+#vocabulary table{width:100%;table-layout:fixed;border-spacing:0;text-align:left}
+#vocabulary col:first-child{width:31%}
+#vocabulary col:nth-child(2){width:40%}
+#vocabulary :is(th,td){padding:12px 14px;vertical-align:middle}
+#vocabulary thead th{position:sticky;top:var(--bar);z-index:1;background:var(--surface);color:var(--muted);font:500 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;border-block:1px solid var(--rule)}
+#vocabulary tbody th{padding-top:35px;border-bottom:1px solid var(--brass);color:var(--label)}
+#vocabulary td{position:relative;font:21px/1.33 var(--text);border-bottom:1px solid var(--rule);scroll-margin-top:calc(var(--bar) + 52px)}
+#vocabulary td+td{border-left:1px solid color-mix(in srgb,var(--rule) 68%,transparent)}
+#vocabulary td:nth-child(2){font-size:19px;font-style:italic;color:var(--muted)}
+#vocabulary td:lang(zh){font:16px/1.65 "Songti SC","Noto Serif SC","Noto Serif CJK SC",STSong,serif}
+#vocabulary td button{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;outline-offset:-3px;scroll-margin-top:calc(var(--bar) + 56px)}
+@media (hover:hover) and (pointer:fine){
+  #vocabulary td button:hover,.wm-tabs a:hover{background:color-mix(in srgb,var(--ornament) 9%,transparent)}
+}
+html:not(.wm-ready) :is(.wm-review,.wm-date){display:none}
+html:not(.wm-ready) #vocabulary{--bar:0px}
+@media(max-width:620px){
+  #main>h1{margin-top:22px!important;font-size:38px}
+  .wm-tabs{margin-top:16px}
+  .wm-tabs a{font-size:12px;letter-spacing:.045em;padding:13px 0}
+  .wm-date{margin-top:10px}
+  #wm-day{font-size:16px}
+  #wm-count{font-size:12px}
+  #vocabulary{--bar:48px}
+  .wm-review{font-size:clamp(11.5px,3.3vw,14px)}
+  .wm-review [role=group]{gap:clamp(10px,3.7vw,20px)}
+  .wm-review label{gap:5px}
+  #wm-phrases{width:14px;height:14px}
+  #vocabulary col:first-child{width:33%}
+  #vocabulary col:nth-child(2){width:39%}
+  #vocabulary :is(th,td){padding:11px 6px}
+  #vocabulary td.long-word:first-child{font-size:clamp(13px,3.8vw,19px)}
+  #vocabulary thead th{font-size:10px;letter-spacing:.075em}
+  #vocabulary td{font-size:clamp(16px,4.55vw,19px);line-height:1.25;hyphens:auto;-webkit-hyphens:auto}
+  #vocabulary td:nth-child(2){font-size:clamp(15px,4.2vw,18px)}
+  #vocabulary td.long-word:nth-child(2){font-size:clamp(14px,4vw,18px)}
+  #vocabulary td:lang(zh){font-size:14px;line-height:1.55}
+}
+@media(max-width:360px){
+  #vocabulary thead th{letter-spacing:.03em;font-size:9px}
+  #vocabulary :is(th,td){padding-inline:4px}
+  .wm-review [role=group]{gap:8px}
+  #vocabulary td.long-word:first-child{font-size:13px}
+}

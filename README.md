@@ -73,12 +73,26 @@ For the optional browser tests, install Python Playwright and its browser binari
 SYLVA_URL=http://127.0.0.1:4321/ python3 tests/motion.py
 ~~~
 
+## Waymarks
+
+Vocabulary lives in `src/waymarks/lessons/YYYY-MM-DD.md`. Use the existing three-column Markdown table as a template. Keep one term per line in study order. The second table is optional bonus vocabulary. The date picker uses the filenames and starts on the newest date.
+
+IELTS Listening lives in the published HTML on main. After the Astro build, run the study builder against a **current** main checkout to include Waymarks in the preview. The builder replaces only the marked study blocks in a copy and leaves the listening article intact.
+
+~~~sh
+npm run build
+node src/waymarks/build.mjs ../main/waymarks/index.html
+npm run preview
+~~~
+
+Check both tabs, the listening bookmarks and the individual reveal buttons. For a vocabulary-only release, copy just `dist/waymarks/index.html` to main. If main has moved, rebuild from its latest copy before publishing.
+
 ## GitHub Pages
 
 The live site is https://mori-nora.github.io/. GitHub Pages publishes the root of main. This source branch contains the Astro project. Changes on source alone do not update the live site.
 
 1. Edit the source branch and run npm ci and npm run build. Preview locally and check mobile and desktop interactions.
-2. After review, copy the contents of dist/ to the root of a separate checkout of main. Include all assets under _astro and keep .nojekyll at the root. Preserve README.md and unrelated files. Waymarks is maintained directly on main. Keep waymarks/index.html and the assets it references, and check that /library/#listening still redirects to /waymarks/#listening. Remove outdated generated files only after checking them against the previous build.
+2. After review, copy the contents of dist/ to the root of a separate checkout of main. Include all assets under _astro and keep .nojekyll at the root. Preserve README.md and unrelated files. Follow the Waymarks steps above for changes to vocabulary. Otherwise preserve waymarks/index.html and the assets it references, and check that /library/#listening still redirects to /waymarks/#listening. Remove outdated generated files only after checking them against the previous build.
 3. Commit and push the reviewed files to main. Do not merge the source branch into main. Check the Pages deployment and verify the homepage and /commonplace/ on the live site. The workflow template is an inactive example for an alternative deployment setup.
 
 ## Working with Codex
