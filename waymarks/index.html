@@ -46,7 +46,142 @@
 #listening td a{padding:14px 0}
 #listening td:first-child:before{content:"Slides "}
 }
-</style></head> <body> <a class="skip" href="#main">Skip to content</a> <header> <div class="mast wrap"> <a href="/" class="owner"><img src="/sprig.svg" width="43" height="43" alt="">mori-nora</a> <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"></path></svg></button> <a href="/" class="brand">SYLVA<span class="label">Fragments of a Life</span></a> <div class="tools"> <button id="theme" aria-label="Dark theme" title="Toggle light and dark" aria-pressed="false"><span></span></button> <form role="search" aria-label="Site" action="/commonplace/"> <button aria-label="Search archive"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"></path></svg></button> <input type="search" aria-label="Search the archive" name="q" placeholder="Search the archive…"> </form> </div> </div> <nav aria-label="Main" id="nav" class="label"> <a href="/">home</a><a href="/commonplace/">commonplace</a><a href="/marginalia/">marginalia</a><a href="/library/">library</a><a href="/cabinet/">cabinet</a><a aria-current="page" href="/waymarks/">waymarks</a> </nav> </header> <div class="folio"><main id="main" class="wrap"> <h1 style="text-align:center;margin:36px 0 0">Waymarks</h1><article id="listening" aria-labelledby="ielts-title"><div class="heading"><div class="eyebrow label">01 · Teaching materials</div><h2 id="ielts-title">IELTS Listening</h2><p>Cambridge IELTS practice recordings, arranged by lesson and slide.</p></div><div class="jump" role="navigation" aria-label="Listening lessons">
+</style><!-- sylva-study-style --><style>
+.wm-tabs,#vocabulary{max-width:900px;margin-inline:auto}
+.wm-tabs{display:grid;grid-template-columns:1fr 1fr;margin-top:24px;border-block:1px solid var(--rule)}
+.wm-tabs a{text-align:center;font:500 13px/1.3 var(--sans);letter-spacing:.08em;color:var(--muted);padding:15px 2px;position:relative}
+.wm-tabs a[aria-current]{color:var(--interactive);background:color-mix(in srgb,var(--ornament) 7%,transparent)}
+.wm-tabs a[aria-current]::after{content:'';position:absolute;inset:auto 0 -1px;border-bottom:2px solid var(--brass)}
+.wm-tabs a+a::before{content:'';position:absolute;left:0;top:30%;height:40%;border-left:1px solid var(--rule)}
+#vocabulary{margin-bottom:64px;--bar:56px}
+.wm-date,.wm-review,.wm-review [role=group],.wm-date label,.wm-review label{display:flex;align-items:center}
+.wm-date,.wm-review{justify-content:space-between}
+.wm-date{margin-top:17px}
+.wm-date label{gap:9px;color:var(--label)}
+.wm-date svg{color:var(--ornament)}
+#wm-day{font:500 17px/1.3 var(--sans);padding:8px 21px 8px 0;min-height:44px;background:transparent;appearance:none;-webkit-appearance:none}
+#wm-day option{background:var(--paper);color:var(--ink)}
+.wm-date label::after{content:'';pointer-events:none;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:-3px 0 0 -22px}
+#wm-count{font:13px/1.4 var(--sans);color:var(--muted)}
+.wm-review{position:sticky;top:0;z-index:1;height:var(--bar);font:500 14px/1.3 var(--sans);color:var(--muted);background:var(--paper);gap:5px}
+.wm-review [role=group]{gap:clamp(15px,3vw,32px)}
+.wm-review button,.wm-review label{min-height:44px;touch-action:manipulation}
+.wm-review button{position:relative}
+.wm-review button[aria-pressed=true]{color:var(--interactive)}
+.wm-review button[aria-pressed=true]::after{content:'';position:absolute;left:0;right:0;bottom:4px;border-bottom:1.5px solid var(--brass)}
+.wm-review label{cursor:pointer;gap:7px;color:var(--label)}
+#wm-phrases{width:15px;height:15px;margin:0;accent-color:var(--label);cursor:pointer}
+:root[data-theme=dark] #wm-phrases{accent-color:var(--light-olive)}
+#vocabulary table{width:100%;table-layout:fixed;border-spacing:0;text-align:left}
+#vocabulary col:first-child{width:31%}
+#vocabulary col:nth-child(2){width:40%}
+#vocabulary :is(th,td){padding:12px 14px;vertical-align:middle}
+#vocabulary thead th{position:sticky;top:var(--bar);z-index:1;background:var(--surface);color:var(--muted);font:500 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;border-block:1px solid var(--rule)}
+#vocabulary tbody th{padding-top:35px;border-bottom:1px solid var(--brass);color:var(--label)}
+#vocabulary td{position:relative;font:21px/1.33 var(--text);border-bottom:1px solid var(--rule);scroll-margin-top:calc(var(--bar) + 52px)}
+#vocabulary td+td{border-left:1px solid color-mix(in srgb,var(--rule) 68%,transparent)}
+#vocabulary td:nth-child(2){font-size:19px;font-style:italic;color:var(--muted)}
+#vocabulary td:lang(zh){font:16px/1.65 "Songti SC","Noto Serif SC","Noto Serif CJK SC",STSong,serif}
+#vocabulary td button{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;outline-offset:-3px;scroll-margin-top:calc(var(--bar) + 56px)}
+@media (hover:hover) and (pointer:fine){
+  #vocabulary td button:hover,.wm-tabs a:hover{background:color-mix(in srgb,var(--ornament) 9%,transparent)}
+}
+html:not(.wm-ready) :is(.wm-review,.wm-date){display:none}
+html:not(.wm-ready) #vocabulary{--bar:0px}
+@media(max-width:620px){
+  #main>h1{margin-top:22px!important;font-size:38px}
+  .wm-tabs{margin-top:16px}
+  .wm-tabs a{font-size:12px;letter-spacing:.045em;padding:13px 0}
+  .wm-date{margin-top:10px}
+  #wm-day{font-size:16px}
+  #wm-count{font-size:12px}
+  #vocabulary{--bar:48px}
+  .wm-review{font-size:clamp(11.5px,3.3vw,14px)}
+  .wm-review [role=group]{gap:clamp(10px,3.7vw,20px)}
+  .wm-review label{gap:5px}
+  #wm-phrases{width:14px;height:14px}
+  #vocabulary col:first-child{width:33%}
+  #vocabulary col:nth-child(2){width:39%}
+  #vocabulary :is(th,td){padding:11px 6px}
+  #vocabulary td.long-word:first-child{font-size:clamp(13px,3.8vw,19px)}
+  #vocabulary thead th{font-size:10px;letter-spacing:.075em}
+  #vocabulary td{font-size:clamp(16px,4.55vw,19px);line-height:1.25;hyphens:auto;-webkit-hyphens:auto}
+  #vocabulary td:nth-child(2){font-size:clamp(15px,4.2vw,18px)}
+  #vocabulary td.long-word:nth-child(2){font-size:clamp(14px,4vw,18px)}
+  #vocabulary td:lang(zh){font-size:14px;line-height:1.55}
+}
+@media(max-width:360px){
+  #vocabulary thead th{letter-spacing:.03em;font-size:9px}
+  #vocabulary :is(th,td){padding-inline:4px}
+  .wm-review [role=group]{gap:8px}
+  #vocabulary td.long-word:first-child{font-size:13px}
+}
+</style><!-- end-study-style --></head> <body> <a class="skip" href="#main">Skip to content</a> <header> <div class="mast wrap"> <a href="/" class="owner"><img src="/sprig.svg" width="43" height="43" alt="">mori-nora</a> <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"></path></svg></button> <a href="/" class="brand">SYLVA<span class="label">Fragments of a Life</span></a> <div class="tools"> <button id="theme" aria-label="Dark theme" title="Toggle light and dark" aria-pressed="false"><span></span></button> <form role="search" aria-label="Site" action="/commonplace/"> <button aria-label="Search archive"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"></path></svg></button> <input type="search" aria-label="Search the archive" name="q" placeholder="Search the archive…"> </form> </div> </div> <nav aria-label="Main" id="nav" class="label"> <a href="/">home</a><a href="/commonplace/">commonplace</a><a href="/marginalia/">marginalia</a><a href="/library/">library</a><a href="/cabinet/">cabinet</a><a aria-current="page" href="/waymarks/">waymarks</a> </nav> </header> <div class="folio"><main id="main" class="wrap"> <h1 style="text-align:center;margin:36px 0 0">Waymarks</h1><!-- sylva-study --><div class="wm-tabs" role="navigation" aria-label="Waymarks sections">
+  <a href="#vocabulary">Vocabulary</a><a href="#listening">IELTS Listening</a>
+</div>
+<section id="vocabulary" aria-label="Vocabulary">
+  <div class="wm-date">
+    <label>
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.35"><rect x="2.5" y="4" width="15" height="13.5" rx="1.5"/><path d="M6 2v4m8-4v4M3 8.5h14M6 12h1m2 0h1m2 0h1m-7 2.5h1m2 0h1"/></svg>
+      <select id="wm-day" aria-label="Lesson date"><option value="2026-12-22" data-count="30 words · 12 bonus">22 Dec 2026</option></select>
+    </label>
+    <span aria-live="polite" id="wm-count"></span>
+  </div>
+  <div class="wm-review">
+    <div role="group" aria-label="Study mode">
+      <button data-mode="all" aria-pressed="true">All</button>
+      <button data-mode="en" aria-pressed="false">English only</button>
+      <button data-mode="zh" aria-pressed="false">Chinese only</button>
+    </div>
+    <label><input type="checkbox" id="wm-phrases" checked>Collocations</label>
+  </div>
+  <table data-day="2026-12-22" aria-label="Vocabulary for 22 Dec 2026">
+    <colgroup><col><col><col></colgroup>
+    <thead><tr><th scope="col">English</th><th scope="col">Collocation</th><th scope="col">Chinese</th></tr></thead>
+    <tbody><tr><td><span>inchoate</span></td><td><span>an inchoate idea</span></td><td lang="zh-Hans"><span>初具雏形的</span></td></tr>
+<tr><td><span>perfunctory</span></td><td><span>a perfunctory apology</span></td><td lang="zh-Hans"><span>敷衍的；草率的</span></td></tr>
+<tr><td><span>circumspect</span></td><td><span>be circumspect about spending</span></td><td lang="zh-Hans"><span>谨慎的；考虑周全的</span></td></tr>
+<tr><td><span>intractable</span></td><td><span>an intractable problem</span></td><td lang="zh-Hans"><span>难以解决的</span></td></tr>
+<tr><td><span>equivocal</span></td><td><span>an equivocal answer</span></td><td lang="zh-Hans"><span>模棱两可的</span></td></tr>
+<tr><td><span>assiduous</span></td><td><span>assiduous research</span></td><td lang="zh-Hans"><span>勤勉的；一丝不苟的</span></td></tr>
+<tr><td><span>obviate</span></td><td><span>obviate the need for surgery</span></td><td lang="zh-Hans"><span>使不再必要</span></td></tr>
+<tr><td><span>attenuate</span></td><td><span>attenuate a signal</span></td><td lang="zh-Hans"><span>减弱；使衰减</span></td></tr>
+<tr><td class="long-word"><span>disproportionate burden</span></td><td class="long-word"><span>bear a disproportionate burden</span></td><td lang="zh-Hans"><span>不成比例的负担</span></td></tr>
+<tr><td><span>be predicated on</span></td><td><span>be predicated on an assumption</span></td><td lang="zh-Hans"><span>以…为前提</span></td></tr>
+<tr><td><span>conflate</span></td><td><span>conflate correlation with causation</span></td><td lang="zh-Hans"><span>混为一谈</span></td></tr>
+<tr><td class="long-word"><span>countervailing</span></td><td class="long-word"><span>a countervailing force</span></td><td lang="zh-Hans"><span>抵消的；制衡的</span></td></tr>
+<tr><td><span>a necessary but insufficient condition</span></td><td><span>a necessary but insufficient condition for growth</span></td><td lang="zh-Hans"><span>必要但不充分的条件</span></td></tr>
+<tr><td><span>reification</span></td><td><span>the reification of abstract concepts</span></td><td lang="zh-Hans"><span>物化；实体化</span></td></tr>
+<tr><td><span>contingent</span></td><td><span>contingent on approval</span></td><td lang="zh-Hans"><span>取决于…的；有条件的</span></td></tr>
+<tr><td><span>normative</span></td><td><span>a normative judgment</span></td><td lang="zh-Hans"><span>规范性的；涉及应然的</span></td></tr>
+<tr><td><span>volition</span></td><td><span>of her own volition</span></td><td lang="zh-Hans"><span>意志；自愿</span></td></tr>
+<tr><td><span>path dependence</span></td><td class="long-word"><span>institutional path dependence</span></td><td lang="zh-Hans"><span>路径依赖</span></td></tr>
+<tr><td><span>crepuscular</span></td><td><span>crepuscular light</span></td><td lang="zh-Hans"><span>暮色中的；晨昏的</span></td></tr>
+<tr><td><span>languid</span></td><td><span>a languid afternoon</span></td><td lang="zh-Hans"><span>慵懒的；倦怠的</span></td></tr>
+<tr><td><span>evanescent</span></td><td><span>the evanescent beauty of spring</span></td><td lang="zh-Hans"><span>转瞬即逝的</span></td></tr>
+<tr><td><span>palimpsest</span></td><td><span>a palimpsest of memories</span></td><td lang="zh-Hans"><span>重写羊皮卷；多重印记</span></td></tr>
+<tr><td><span>take issue with</span></td><td><span>take issue with a claim</span></td><td lang="zh-Hans"><span>对…提出异议</span></td></tr>
+<tr><td><span>give someone pause</span></td><td><span>give the reader pause</span></td><td lang="zh-Hans"><span>使人停下来思量</span></td></tr>
+<tr><td><span>come to grips with</span></td><td><span>come to grips with reality</span></td><td lang="zh-Hans"><span>开始正视并应对</span></td></tr>
+<tr><td><span>a moot point</span></td><td><span>become a moot point</span></td><td lang="zh-Hans"><span>有争议或已无实际意义的问题</span></td></tr>
+<tr><td><span>paternalism</span></td><td><span>state paternalism</span></td><td lang="zh-Hans"><span>家长主义</span></td></tr>
+<tr><td><span>deterrent</span></td><td><span>a deterrent to crime</span></td><td lang="zh-Hans"><span>威慑因素；遏制手段</span></td></tr>
+<tr><td><span>grandfather clause</span></td><td><span>include a grandfather clause</span></td><td lang="zh-Hans"><span>祖父条款（旧例豁免）</span></td></tr>
+<tr><td><span>entrench</span></td><td><span>entrench inequality</span></td><td lang="zh-Hans"><span>使根深蒂固</span></td></tr></tbody>
+    <tbody><tr><th class="label" colspan="3" scope="rowgroup">Bonus reading vocabulary · 12</th></tr><tr><td><span>blue-chip</span></td><td><span>blue-chip stocks</span></td><td lang="zh-Hans"><span>蓝筹的；绩优的</span></td></tr>
+<tr><td><span>cross a Rubicon</span></td><td><span>cross the Rubicon</span></td><td lang="zh-Hans"><span>迈出无法回头的一步</span></td></tr>
+<tr><td><span>cleave</span></td><td><span>cleave a log / cleave to a belief</span></td><td lang="zh-Hans"><span>劈开；坚守</span></td></tr>
+<tr><td><span>cohort</span></td><td><span>a birth cohort</span></td><td lang="zh-Hans"><span>同期群；同一批人</span></td></tr>
+<tr><td><span>off-limits</span></td><td><span>be off-limits to visitors</span></td><td lang="zh-Hans"><span>禁止进入的</span></td></tr>
+<tr><td><span>commission</span></td><td><span>commission a portrait</span></td><td lang="zh-Hans"><span>委托创作</span></td></tr>
+<tr><td><span>polling</span></td><td><span>public opinion polling</span></td><td lang="zh-Hans"><span>民意调查</span></td></tr>
+<tr><td><span>lobby</span></td><td><span>lobby for reform</span></td><td lang="zh-Hans"><span>游说</span></td></tr>
+<tr><td><span>premature death</span></td><td><span>prevent premature death</span></td><td lang="zh-Hans"><span>过早死亡</span></td></tr>
+<tr><td><span>dingy</span></td><td><span>a dingy room</span></td><td lang="zh-Hans"><span>昏暗肮脏的</span></td></tr>
+<tr><td><span>plastered with</span></td><td><span>walls plastered with posters</span></td><td lang="zh-Hans"><span>贴满…的</span></td></tr>
+<tr><td><span>nerd out</span></td><td><span>nerd out about books</span></td><td lang="zh-Hans"><span>痴迷地钻研或谈论</span></td></tr></tbody>
+  </table>
+</section><!-- end-study --><article id="listening" aria-labelledby="ielts-title"><div class="heading"><div class="eyebrow label">01 · Teaching materials</div><h2 id="ielts-title">IELTS Listening</h2><p>Cambridge IELTS practice recordings, arranged by lesson and slide.</p></div><div class="jump" role="navigation" aria-label="Listening lessons">
 <a href="#part-1">Part 1</a>
 <a href="#part-2">Part 2</a>
 <a href="#part-3">Part 3</a>
@@ -253,4 +388,93 @@
 <p>No separate practice list in this deck.</p>
 </details>
 </section>
-<p class="aside">* Worked through in class. Cambridge 12 Tests 5–8 appear as Tests 1–4 on Koolearn. Four Part 4 list entries retain the slide numbering and need confirmation.</p><a class="label" href="#listening">Back to lessons ↑</a></article> </main></div> <dialog id="notebook" lang="en" aria-labelledby="nb-title"> <div class="nb-head"><h2 id="nb-title" tabindex="-1">New entry</h2><button type="button" aria-label="Close" id="nb-close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div> <div id="choices"> <button data-kind="commonplace">Excerpt <i>Commonplace</i></button> <button data-kind="marginalia">Reflection <i>Marginalia</i></button> <button data-kind="library">Reading record <i>Library</i></button> <button data-kind="cabinet">Curiosity <i>Cabinet</i></button> </div> <form id="editor" novalidate hidden> <p class="stamp"></p> <label id="title-field"><span>Title</span><input name="title"></label> <div class="md-field"> <div class="md-head"> <label for="md-body"><span id="body-label">Quotation</span></label> <button type="button" aria-expanded="false" aria-controls="md-body-preview">Preview</button> </div> <textarea name="body" id="md-body" rows="4" required></textarea> <div class="markdown md-preview" id="md-body-preview" role="region" aria-label="Markdown preview" tabindex="0" hidden></div> </div> <div id="source-fields"> <label>Author<input name="author" placeholder="Optional"></label> <label id="work-field">Work or source<input name="work" placeholder="Optional"></label> </div> <label id="url-field">Web address (optional)<input type="url" name="url" placeholder="https://" pattern="https?://.+"></label> <div id="quote-fields"> <label>Category<select name="category"><option>Literature</option><option>Philosophy</option><option>History</option><option>Aesthetics</option><option>Psychology</option><option>Mythology &amp; Symbolism</option><option>Miscellanea</option></select></label> <details> <summary>Reference, language and notes</summary> <label>Chapter or page<input name="reference"></label> <label>Original language<select name="language"><option value="auto">Auto (English or Chinese)</option><option value="zh-Hans">Simplified Chinese</option><option value="zh-Hant">Traditional Chinese</option><option value="en">English</option><option value="und">Other</option></select></label> <div class="md-field"> <div class="md-head"> <label for="md-translation"><span>Translation</span></label> <button type="button" aria-expanded="false" aria-controls="md-translation-preview">Preview</button> </div> <textarea name="translation" id="md-translation" rows="2"></textarea> <div class="markdown md-preview" id="md-translation-preview" role="region" aria-label="Markdown preview" tabindex="0" hidden></div> </div> <div class="md-field"> <div class="md-head"> <label for="md-annotation"><span>Personal annotation</span></label> <button type="button" aria-expanded="false" aria-controls="md-annotation-preview">Preview</button> </div> <textarea name="annotation" id="md-annotation" rows="2"></textarea> <div class="markdown md-preview" id="md-annotation-preview" role="region" aria-label="Markdown preview" tabindex="0" hidden></div> </div> </details> </div> <label>Tags<input name="tags" placeholder="Separate with commas"></label> <button type="submit" class="primary">Save on this device</button> </form> <div id="saved" hidden> <p class="stamp"></p> <div id="record"></div> <div class="nb-actions"><button id="edit">Edit</button><button id="export">Export Markdown</button><button id="remove">Delete</button></div> <button class="new-entry" id="another" data-default="commonplace">New excerpt</button> <a id="visit" class="primary"></a> </div> <p role="alert" id="nb-error"></p> <p class="notice">Entries stay in this browser. Export a copy before changing devices, moving to another site or clearing browser data.</p> </dialog> <script type="module" src="/_astro/Notebook.astro_astro_type_script_index_0_lang.DOfG3Szk.js"></script> <footer class="wrap"><span>© mori-nora</span><span class="sprig"></span><a href="#main">Back to top ↑</a></footer> <script type="module" src="/_astro/Page.astro_astro_type_script_index_0_lang.BHJ73EJr.js"></script> </body> </html>
+<p class="aside">* Worked through in class. Cambridge 12 Tests 5–8 appear as Tests 1–4 on Koolearn. Four Part 4 list entries retain the slide numbering and need confirmation.</p><a class="label" href="#listening">Back to lessons ↑</a></article> <!-- sylva-review --><script>
+(() => {
+  const tabs = document.querySelector('.wm-tabs');
+  const vocabulary = document.querySelector('#vocabulary');
+  const listening = document.querySelector('#listening');
+  const picker = vocabulary.querySelector('#wm-day');
+  const phrases = vocabulary.querySelector('#wm-phrases');
+  const modes = vocabulary.querySelectorAll('[data-mode]');
+  const tables = [...vocabulary.querySelectorAll('table')];
+  let active;
+  let mode = 'all';
+
+  function syncSection() {
+    const id = location.hash.slice(1);
+    const target = document.getElementById(id);
+    const audio = id === 'main' ? vocabulary.hidden : !!target && listening.contains(target);
+    // When a saved hash opens a hidden section the native anchor scroll can run too early.
+    const jump = audio && listening.hidden && target && target !== listening;
+    listening.hidden = !audio;
+    vocabulary.hidden = audio;
+    if (jump) target.scrollIntoView();
+    for (const tab of tabs.querySelectorAll('a')) {
+      if (tab.hash === (audio ? '#listening' : '#vocabulary')) tab.setAttribute('aria-current','page');
+      else tab.removeAttribute('aria-current');
+    }
+  }
+  tabs.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.button || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    syncSection();
+  });
+  window.addEventListener('hashchange', syncSection);
+  window.addEventListener('popstate', syncSection);
+
+  // Only the text becomes invisible. Its original line boxes still determine the row height.
+  function flip(button, revealed) {
+    const cell = button.parentElement;
+    const field = ['English','collocation','Chinese'][cell.cellIndex];
+    cell.firstElementChild.style.visibility = revealed ? 'visible' : 'hidden';
+    button.setAttribute('aria-expanded',String(revealed));
+    button.setAttribute('aria-label',(revealed ? 'Hide ' : 'Reveal ') + field + ', row ' + cell.parentElement.rowIndex);
+  }
+  function showColumns(onlyPhrases = false) {
+    const visible = [mode !== 'zh', phrases.checked, mode !== 'en'];
+    active.querySelectorAll('td').forEach(cell => {
+      if (onlyPhrases && cell.cellIndex !== 1) return;
+      const old = cell.querySelector('button');
+      if (visible[cell.cellIndex]) {
+        old?.remove();
+        cell.firstElementChild.style.visibility = '';
+      } else {
+        const button = old || document.createElement('button');
+        if (!old) cell.append(button);
+        flip(button, false);
+      }
+    });
+  }
+  vocabulary.addEventListener('click', event => {
+    const button = event.target.closest('td button');
+    if (button) flip(button, button.getAttribute('aria-expanded') !== 'true');
+  });
+  function selectMode(value) {
+    mode = value;
+    for (const toggle of modes) toggle.setAttribute('aria-pressed', String(toggle.dataset.mode === mode));
+    phrases.checked = mode === 'all';
+    showColumns();
+  }
+  for (const toggle of modes) toggle.addEventListener('click', () => selectMode(toggle.dataset.mode));
+  phrases.onchange = () => showColumns(true);
+  function showDay(day) {
+    active = tables.find(table => table.dataset.day === day) || tables[0];
+    picker.value = active.dataset.day;
+    for (const table of tables) table.hidden = table !== active;
+    document.querySelector('#wm-count').textContent = picker.selectedOptions[0].dataset.count;
+    showColumns();
+  }
+  picker.addEventListener('change', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('date',picker.value);
+    history.replaceState(null, '', url);
+    showDay(picker.value);
+  });
+  phrases.checked = true;
+  showDay(new URL(location.href).searchParams.get('date'));
+  syncSection();
+  document.documentElement.classList.add('wm-ready');
+})();
+</script><!-- end-review --></main></div> <dialog id="notebook" lang="en" aria-labelledby="nb-title"> <div class="nb-head"><h2 id="nb-title" tabindex="-1">New entry</h2><button type="button" aria-label="Close" id="nb-close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div> <div id="choices"> <button data-kind="commonplace">Excerpt <i>Commonplace</i></button> <button data-kind="marginalia">Reflection <i>Marginalia</i></button> <button data-kind="library">Reading record <i>Library</i></button> <button data-kind="cabinet">Curiosity <i>Cabinet</i></button> </div> <form id="editor" novalidate hidden> <p class="stamp"></p> <label id="title-field"><span>Title</span><input name="title"></label> <div class="md-field"> <div class="md-head"> <label for="md-body"><span id="body-label">Quotation</span></label> <button type="button" aria-expanded="false" aria-controls="md-body-preview">Preview</button> </div> <textarea name="body" id="md-body" rows="4" required></textarea> <div class="markdown md-preview" id="md-body-preview" role="region" aria-label="Markdown preview" tabindex="0" hidden></div> </div> <div id="source-fields"> <label>Author<input name="author" placeholder="Optional"></label> <label id="work-field">Work or source<input name="work" placeholder="Optional"></label> </div> <label id="url-field">Web address (optional)<input type="url" name="url" placeholder="https://" pattern="https?://.+"></label> <div id="quote-fields"> <label>Category<select name="category"><option>Literature</option><option>Philosophy</option><option>History</option><option>Aesthetics</option><option>Psychology</option><option>Mythology &amp; Symbolism</option><option>Miscellanea</option></select></label> <details> <summary>Reference, language and notes</summary> <label>Chapter or page<input name="reference"></label> <label>Original language<select name="language"><option value="auto">Auto (English or Chinese)</option><option value="zh-Hans">Simplified Chinese</option><option value="zh-Hant">Traditional Chinese</option><option value="en">English</option><option value="und">Other</option></select></label> <div class="md-field"> <div class="md-head"> <label for="md-translation"><span>Translation</span></label> <button type="button" aria-expanded="false" aria-controls="md-translation-preview">Preview</button> </div> <textarea name="translation" id="md-translation" rows="2"></textarea> <div class="markdown md-preview" id="md-translation-preview" role="region" aria-label="Markdown preview" tabindex="0" hidden></div> </div> <div class="md-field"> <div class="md-head"> <label for="md-annotation"><span>Personal annotation</span></label> <button type="button" aria-expanded="false" aria-controls="md-annotation-preview">Preview</button> </div> <textarea name="annotation" id="md-annotation" rows="2"></textarea> <div class="markdown md-preview" id="md-annotation-preview" role="region" aria-label="Markdown preview" tabindex="0" hidden></div> </div> </details> </div> <label>Tags<input name="tags" placeholder="Separate with commas"></label> <button type="submit" class="primary">Save on this device</button> </form> <div id="saved" hidden> <p class="stamp"></p> <div id="record"></div> <div class="nb-actions"><button id="edit">Edit</button><button id="export">Export Markdown</button><button id="remove">Delete</button></div> <button class="new-entry" id="another" data-default="commonplace">New excerpt</button> <a id="visit" class="primary"></a> </div> <p role="alert" id="nb-error"></p> <p class="notice">Entries stay in this browser. Export a copy before changing devices, moving to another site or clearing browser data.</p> </dialog> <script type="module" src="/_astro/Notebook.astro_astro_type_script_index_0_lang.DOfG3Szk.js"></script> <footer class="wrap"><span>© mori-nora</span><span class="sprig"></span><a href="#main">Back to top ↑</a></footer> <script type="module" src="/_astro/Page.astro_astro_type_script_index_0_lang.BHJ73EJr.js"></script> </body> </html>
