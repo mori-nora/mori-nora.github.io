@@ -60,7 +60,11 @@
   --date-accent:var(--light-olive,var(--olive));
   --date-tint:color-mix(in srgb,var(--date-accent) 13%,var(--surface))
 }
-.wm-picker time{margin:0;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+/* Scale only the date text, keeping the list's em-based dimensions intact. */
+.wm-picker time{
+  margin:0;white-space:nowrap;font-family:var(--sans);font-size:.78em;
+  font-variant-numeric:lining-nums tabular-nums
+}
 .wm-picker em{margin-inline:.06em}
 #wm-day{
   min-height:44px;display:flex;align-items:center;gap:10px;position:relative;
