@@ -130,19 +130,103 @@
     const uniform = !active.querySelector('td:nth-child(' + (index + 1) + ') button[aria-expanded="' + !reveal + '"]');
     if (uniform) setDot(active.tHead.rows[0].cells[index].firstElementChild, reveal);
   });
+
+  // Focus stays on the date control while the listbox tracks the keyboard cursor.
+  const list = vocabulary.querySelector('#wm-dates');
+  const options = [...list.children];
+  let cursor = 0;
   function showDay(day) {
+    const next = tables.find(table => table.dataset.day === day) || tables[0];
+    if (next === active) return;
     finishInk();
-    active = tables.find(table => table.dataset.day === day) || tables[0];
+    active = next;
     picker.value = active.dataset.day;
     for (const table of tables) table.hidden = table !== active;
-    document.querySelector('#wm-count').textContent = picker.selectedOptions[0].dataset.count;
+    const selected = options[tables.indexOf(active)];
+    for (const option of options) option.setAttribute('aria-selected', String(option === selected));
+    picker.querySelector('span').replaceChildren(selected.firstElementChild.cloneNode(true));
+    picker.setAttribute('aria-label', 'Lesson date, ' + selected.textContent);
+    document.querySelector('#wm-count').textContent = selected.dataset.count;
     for (const header of active.tHead.rows[0].cells) setColumn(header, true);
   }
-  picker.addEventListener('change', () => {
+
+  function moveCursor(index, keyboard = true) {
+    options[cursor].removeAttribute('data-cursor');
+    cursor = Math.max(0, Math.min(index, options.length - 1));
+    const option = options[cursor];
+    option.toggleAttribute('data-cursor', keyboard);
+    picker.setAttribute('aria-activedescendant', option.id);
+    const top = option.offsetTop - 5;
+    const bottom = top + option.offsetHeight + 10;
+    if (top < list.scrollTop) list.scrollTop = top;
+    else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+  }
+
+  function placeDates() {
+    if (list.hidden) return;
+    const rect = picker.getBoundingClientRect();
+    const below = innerHeight - rect.bottom;
+    const above = below < Math.min(list.scrollHeight + 16, 240) && rect.top > below;
+    list.classList.toggle('above', above);
+    list.style.setProperty('--room', Math.max(60, (above ? rect.top : below) - 14) + 'px');
+  }
+  function openDates() {
+    picker.focus({preventScroll:true});
+    list.hidden = false;
+    picker.setAttribute('aria-expanded','true');
+    placeDates();
+    moveCursor(tables.indexOf(active), false);
+  }
+  function closeDates() {
+    if (list.hidden) return;
+    list.hidden = true;
+    picker.setAttribute('aria-expanded','false');
+    picker.removeAttribute('aria-activedescendant');
+    options[cursor].removeAttribute('data-cursor');
+  }
+  function chooseDay(option) {
+    const day = option.querySelector('time').dateTime;
+    closeDates();
+    picker.focus({preventScroll:true});
+    if (day === picker.value) return;
     const url = new URL(location.href);
-    url.searchParams.set('date',picker.value);
+    url.searchParams.set('date',day);
     history.replaceState(null, '', url);
-    showDay(picker.value);
+    showDay(day);
+  }
+  picker.addEventListener('click', () => list.hidden ? openDates() : closeDates());
+  list.addEventListener('click', event => {
+    const option = event.target.closest('[role=option]');
+    if (option) chooseDay(option);
+  });
+  picker.addEventListener('keydown', event => {
+    const key = event.key;
+    if (key === 'Tab') { closeDates(); return; }
+    if (key === 'Escape' && !list.hidden) {
+      event.preventDefault();
+      closeDates();
+      return;
+    }
+    if (key === 'Enter' || key === ' ') {
+      event.preventDefault();
+      if (!event.repeat) list.hidden ? openDates() : chooseDay(options[cursor]);
+      return;
+    }
+    if (!['ArrowDown','ArrowUp','Home','End'].includes(key)) return;
+    event.preventDefault();
+    if (list.hidden) openDates();
+    if (key === 'Home' || key === 'End') moveCursor(key === 'Home' ? 0 : options.length - 1);
+    else moveCursor(cursor + (key === 'ArrowDown' ? 1 : -1));
+  });
+  function dismissOutside(event) {
+    if (!list.hidden && !picker.parentElement.contains(event.target)) closeDates();
+  }
+  document.addEventListener('pointerdown', dismissOutside);
+  document.addEventListener('focusin', dismissOutside);
+  window.addEventListener('resize', placeDates);
+  window.addEventListener('popstate', () => {
+    closeDates();
+    showDay(new URL(location.href).searchParams.get('date'));
   });
   showDay(new URL(location.href).searchParams.get('date'));
   syncSection();

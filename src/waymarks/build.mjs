@@ -38,15 +38,28 @@ function table({date, label, core, bonus}) {
     ${bonus.length ? '<tbody><tr><th class="label" colspan="3" scope="rowgroup">Bonus reading vocabulary · ' + bonus.length + '</th></tr>' + rows(bonus) + '</tbody>' : ''}
   </table>`;
 }
+function dateOption({date, core, bonus}) {
+  const [year, , day] = date.split('-');
+  const name = new Date(date).toLocaleDateString('en-GB', {month:'long', timeZone:'UTC'});
+  const count = core.length + ' words' + (bonus.length ? ' · ' + bonus.length + ' bonus' : '');
+  return `<li id="day-${date}" role="option" data-count="${count}"><time datetime="${date}">${Number(day)} <em>${name}</em> ${year}</time></li>`;
+}
 const panels = `<div class="wm-tabs" role="navigation" aria-label="Waymarks sections">
   <a href="#vocabulary">Vocabulary</a><a href="#listening">IELTS Listening</a>
 </div>
 <section id="vocabulary" aria-label="Vocabulary">
   <div class="wm-date">
-    <label>
-      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.35"><rect x="2.5" y="4" width="15" height="13.5" rx="1.5"/><path d="M6 2v4m8-4v4M3 8.5h14M6 12h1m2 0h1m2 0h1m-7 2.5h1m2 0h1"/></svg>
-      <select id="wm-day" aria-label="Lesson date">${lessons.map(d => `<option value="${d.date}" data-count="${d.core.length} words${d.bonus.length ? ' · ' + d.bonus.length + ' bonus' : ''}">${d.label}</option>`).join('')}</select>
-    </label>
+    <div class="wm-picker">
+      <button type="button" id="wm-day" role="combobox" aria-label="Lesson date" aria-expanded="false" aria-haspopup="listbox" aria-controls="wm-dates">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+          <rect x="2.5" y="4" width="15" height="13.5" rx="1.5"/><path d="M6 2v4m8-4v4M3 8.5h14"/>
+          <path d="M10 9.7Q10.5 12.5 13.4 13Q10.5 13.5 10 16.3Q9.5 13.5 6.6 13Q9.5 12.5 10 9.7" fill="currentColor" stroke="none"/>
+        </svg>
+        <span></span>
+        <svg class="wm-chevron" aria-hidden="true" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M1 1.5 6 6.5 11 1.5"/></svg>
+      </button>
+      <ul id="wm-dates" hidden role="listbox" aria-label="Lesson dates">${lessons.map(dateOption).join('')}</ul>
+    </div>
     <span aria-live="polite" id="wm-count"></span>
   </div>
   ${lessons.map(table).join('\n')}

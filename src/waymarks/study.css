@@ -5,14 +5,52 @@
 .wm-tabs a[aria-current]::after{content:'';position:absolute;inset:auto 0 -1px;border-bottom:2px solid var(--brass)}
 .wm-tabs a+a::before{content:'';position:absolute;left:0;top:30%;height:40%;border-left:1px solid var(--rule)}
 #vocabulary{margin-bottom:64px}
-.wm-date,.wm-date label{display:flex;align-items:center}
-.wm-date{justify-content:space-between;margin:17px 0 12px}
-.wm-date label{gap:9px;color:var(--label)}
-.wm-date svg{color:var(--ornament)}
-#wm-day{font:500 17px/1.3 var(--sans);padding:8px 21px 8px 0;min-height:44px;background:transparent;appearance:none;-webkit-appearance:none}
-#wm-day option{background:var(--paper);color:var(--ink)}
-.wm-date label::after{content:'';pointer-events:none;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:-3px 0 0 -22px}
-#wm-count{font:13px/1.4 var(--sans);color:var(--muted)}
+.wm-date{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:17px 0 12px}
+.wm-picker{
+  position:relative;flex:none;color:var(--label);font:21px/1.25 var(--text);
+  --date-accent:var(--light-olive,var(--olive));
+  --date-tint:color-mix(in srgb,var(--date-accent) 13%,var(--surface))
+}
+.wm-picker time{margin:0;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.wm-picker em{margin-inline:.06em}
+#wm-day{
+  min-height:44px;display:flex;align-items:center;gap:10px;position:relative;
+  color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+#wm-day svg{color:var(--brass)}
+#wm-day .wm-chevron{color:var(--date-accent);width:10px}
+#wm-day[aria-expanded=true] .wm-chevron{transform:rotate(180deg)}
+#wm-day:focus-visible{outline:1px solid var(--date-accent);outline-offset:3px}
+#wm-dates{
+  position:absolute;left:0;top:calc(100% + 2px);z-index:4;list-style:none;
+  width:11em;max-width:88vw;max-height:min(16em,var(--room,55vh));overflow:auto;
+  margin:0;padding:5px;background:var(--surface);color:var(--ink);font-size:19px;
+  border:1px solid var(--rule);border-top-color:var(--brass);border-radius:2px;
+  box-shadow:0 6px 16px color-mix(in srgb,var(--overlay) 10%,transparent);
+  scrollbar-width:thin;scrollbar-color:var(--ornament) var(--surface);overscroll-behavior:contain
+}
+#wm-dates.above{top:auto;bottom:calc(100% + 2px);border-block-color:var(--rule) var(--brass)}
+#wm-dates [role=option]{
+  min-height:44px;display:flex;align-items:center;justify-content:space-between;
+  padding:7px 15px;cursor:pointer;border-left:2px solid transparent;
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent
+}
+#wm-dates [aria-selected=true]{background:var(--date-tint);color:var(--label);border-left-color:var(--brass)}
+#wm-dates [aria-selected=true]::after{
+  content:'';width:12px;height:12px;background:var(--brass);
+  clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)
+}
+#wm-dates [data-cursor]{outline:1px solid var(--date-accent);outline-offset:-2px}
+@media(hover:hover) and (pointer:fine){
+  #vocabulary #wm-day:hover{background:none;color:var(--date-accent)}
+  #wm-dates [aria-selected=false]:hover{background:color-mix(in srgb,var(--date-accent) 7%,transparent)}
+}
+@media(prefers-reduced-motion:no-preference){
+  #wm-day .wm-chevron{transition:transform var(--motion-fast) var(--ease-soft)}
+  #wm-dates:not([hidden]){animation:wm-unfold var(--motion-fast) var(--ease-organic)}
+  @keyframes wm-unfold{from{opacity:0;transform:translateY(-3px)}}
+}
+#wm-count{font:13px/1.4 var(--sans);color:var(--muted);text-align:right}
 #vocabulary table{width:100%;table-layout:fixed;border-spacing:0;text-align:left}
 #vocabulary col:first-child{width:31%}
 #vocabulary col:nth-child(2){width:40%}
@@ -44,7 +82,9 @@ html:not(.wm-ready) #vocabulary thead th{padding:12px 6px}
   .wm-tabs{margin-top:16px}
   .wm-tabs a{font-size:12px;letter-spacing:.045em;padding:13px 0}
   .wm-date{margin:10px 0 7px}
-  #wm-day{font-size:16px}
+  .wm-picker{font-size:clamp(17px,5vw,20px)}
+  #wm-day{gap:7px}
+  #wm-dates{font-size:18px}
   #wm-count{font-size:12px}
   #vocabulary thead button{padding:0 12px 0 6px}
   #vocabulary thead button::after{width:8px;height:8px}
@@ -59,6 +99,7 @@ html:not(.wm-ready) #vocabulary thead th{padding:12px 6px}
   #vocabulary td:lang(zh){font-size:14px;line-height:1.55}
 }
 @media(max-width:360px){
+  #wm-count{font-size:11px}
   #vocabulary thead th{letter-spacing:.03em;font-size:9px}
   #vocabulary tbody :is(th,td){padding-inline:4px}
   #vocabulary thead button{padding:0 8px 0 4px}
